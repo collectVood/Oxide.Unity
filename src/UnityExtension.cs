@@ -2,6 +2,9 @@ using System;
 using System.Reflection;
 using Oxide.Core.Extensions;
 using Oxide.Core.Unity.Plugins;
+#if !NET
+using UnityEngine;
+#endif
 
 namespace Oxide.Core.Unity
 {
@@ -48,7 +51,7 @@ namespace Oxide.Core.Unity
         /// </summary>
         public override void Load()
         {
-            Interface.Oxide.LogInfo($"Unity version: {UnityEngine.Application.unityVersion}");
+            Interface.Oxide.LogInfo($"Unity version: {Application.unityVersion}");
 
             Manager.RegisterPluginLoader(new UnityPluginLoader());
 

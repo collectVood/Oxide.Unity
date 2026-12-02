@@ -1,5 +1,8 @@
 using Oxide.Core.Plugins;
 using Oxide.Core.Unity.Logging;
+#if !NET
+using UnityEngine;
+#endif
 
 namespace Oxide.Core.Unity.Plugins
 {
@@ -42,19 +45,19 @@ namespace Oxide.Core.Unity.Plugins
         /// Prints an info message to the server console/log
         /// </summary>
         /// <param name="message"></param>
-        public void Print(string message) => UnityEngine.Debug.Log(message);
+        public void Print(string message) => Debug.Log(message);
 
         /// <summary>
         /// Prints a warning message to the server console/log
         /// </summary>
         /// <param name="message"></param>
-        public void PrintWarning(string message) => UnityEngine.Debug.LogWarning(message);
+        public void PrintWarning(string message) => Debug.LogWarning(message);
 
         /// <summary>
         /// Prints an error message to the server console/log
         /// </summary>
         /// <param name="message"></param>
-        public void PrintError(string message) => UnityEngine.Debug.LogError(message);
+        public void PrintError(string message) => Debug.LogError(message);
 
         #endregion Console/Logging
     }

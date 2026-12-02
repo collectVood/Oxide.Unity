@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
+#if !NET
 using UnityEngine;
+#endif
 
 namespace Oxide.Core.Unity
 {

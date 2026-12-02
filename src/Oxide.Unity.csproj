@@ -12,16 +12,27 @@
     <PackageIconUrl>icon.png</PackageIconUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFrameworks>net48;net11.0</TargetFrameworks>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net11.0'">
     <PackageReference Include="Oxide.References" Version="2.0.*" />
     <PackageReference Include="Oxide.Core" Version="2.0.*" />
     <Reference Include="UnityEngine">
       <HintPath>Dependencies\UnityEngine.dll</HintPath>
     </Reference>
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Oxide.References" Version="2.1.0-ferrite*" />
+    <PackageReference Include="Oxide.Core" Version="2.1.0-ferrite*" />
+    <Reference Include="Ferrite.Engine" HintPath="$(FerriteDir)\Ferrite.Engine.dll" Private="false" />
+    <Reference Include="Ferrite.Engine.Math" HintPath="$(FerriteDir)\Ferrite.Engine.Math.dll" Private="false" />
+    <Reference Include="Ferrite.Host" HintPath="$(FerriteDir)\Ferrite.Host.dll" Private="false" />
+    <Using Include="Ferrite" />
+  </ItemGroup>
+  <Target Name="RequireFerriteDir" BeforeTargets="ResolveAssemblyReferences" Condition="'$(TargetFramework)' == 'net11.0' AND !Exists('$(FerriteDir)\Ferrite.Engine.dll')">
+    <Error Text="Set FerriteDir to a Ferrite server's bin folder to build net11.0." />
+  </Target>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Target Name="ChangeAliasesOfStrongNameAssemblies" BeforeTargets="FindReferenceAssembliesForReferences;ResolveReferences">
     <ItemGroup>

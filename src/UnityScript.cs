@@ -1,6 +1,8 @@
 using System;
 using System.Reflection;
+#if !NET
 using UnityEngine;
+#endif
 
 namespace Oxide.Core.Unity
 {
@@ -28,6 +30,14 @@ namespace Oxide.Core.Unity
 
             oxideMod = Interface.Oxide;
 
+            SubscribeToLogMessages();
+        }
+
+#if NET
+        private void SubscribeToLogMessages() => Application.logMessageReceived += LogMessageReceived;
+#else
+        private void SubscribeToLogMessages()
+        {
             EventInfo eventInfo = typeof(Application).GetEvent("logMessageReceived");
             if (eventInfo == null)
             {
@@ -53,6 +63,7 @@ namespace Oxide.Core.Unity
                 eventInfo.GetAddMethod().Invoke(null, new object[] { handleException });
             }
         }
+#endif
 
         private void Update()
         {

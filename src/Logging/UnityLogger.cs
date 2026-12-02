@@ -1,5 +1,7 @@
 using System.Threading;
+#if !NET
 using UnityEngine;
+#endif
 using Logger = Oxide.Core.Logging.Logger;
 using LogType = Oxide.Core.Logging.LogType;
 
